@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { createApp } = require('../src/server');
+const { createApp } = require('../src/local-server');
 const { createTursoDatabase, normalizeTursoUrl } = require('../src/db-turso');
 
 async function startTestServer() {
@@ -144,7 +144,7 @@ test('full workflow: submit form, authenticate pastor, review, export CSV, delet
     assert.match(csvText, /Intercessão e oração/);
 
     // 7. Static pages and assets load cleanly
-    for (const staticPath of ['/', '/pastor', '/styles.css', '/app.js', '/pastor.js', '/questions.js']) {
+    for (const staticPath of ['/', '/pastor', '/styles.css', '/form-client.js', '/pastor.js', '/questions.js']) {
       const staticRes = await fetch(`${app.baseUrl}${staticPath}`);
       assert.equal(staticRes.status, 200, `Expected 200 for ${staticPath}`);
     }

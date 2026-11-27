@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     buildCommand: "echo Sem dependencias externas"
-    startCommand: "node src/server.js"
+    startCommand: "node src/local-server.js"
     envVars:
       - key: PASTOR_PIN
         value: "2027"

@@ -49,7 +49,7 @@ Pronto! Em menos de 1 minuto você terá um link `https://seu-projeto.vercel.app
 Requer **Node.js 22 ou superior** (usa SQLite local automático em `data/ebenezer.db`, sem precisar instalar pacotes):
 
 ```bash
-node src/server.js
+node src/local-server.js
 ```
 
 Acesse:
