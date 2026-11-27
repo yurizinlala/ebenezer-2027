@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Pastoral — Projeto Ebenezer 2027 | IPTDEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner" style="max-width: 1180px;">
+      <div class="brand-mini">
+        <span class="brand-badge" aria-hidden="true">✝</span>
+        <span>Painel Pastoral • Projeto Ebenezer 2027 (IPTDEM)</span>
+      </div>
+      <div class="a11y-controls">
+        <a href="/" class="font-btn" style="text-decoration: none;">← Voltar ao Formulário</a>
+        <button type="button" id="logoutBtn" class="font-btn hidden">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-wide">
+    <!-- Login View -->
+    <section id="loginView" class="card" style="max-width: 480px; margin: 2rem auto;">
+      <span class="hero-tag">Acesso Restrito</span>
+      <h1 class="section-title serif">Painel Pastoral</h1>
+      <p class="section-subtitle">
+        Área exclusiva para o pastor e liderança autorizada da IPTDEM consultarem as fichas do Projeto Ebenezer 2027.
+      </p>
+
+      <div id="loginError" class="error-banner hidden" role="alert"></div>
+
+      <form id="loginForm">
+        <label class="question-label" for="pinInput">Senha Pastoral</label>
+        <input
+          type="password"
+          id="pinInput"
+          class="input-text"
+          placeholder="Digite a senha de acesso"
+          autocomplete="current-password"
+          required
+          style="margin-bottom: 1rem;"
+        >
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">
+          Entrar no Painel
+        </button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" class="hidden">
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+          <div>
+            <span class="hero-tag">Reorganização Ministerial 2027</span>
+            <h1 class="section-title serif">Análise Pastoral — Projeto Ebenezer 2027</h1>
+            <p class="section-subtitle" style="margin-bottom: 0;">
+              Critérios para orientar conversas de cuidado com os obreiros da IPTDEM (não são notas espirituais).
+            </p>
+          </div>
+          <div class="no-print" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="/api/pastor/export.csv" class="btn btn-outline btn-sm">⬇ Baixar Planilha (CSV)</a>
+            <button type="button" id="printBtn" class="btn btn-secondary btn-sm">🖨️ Imprimir / PDF</button>
+            <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">↻ Atualizar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Pastoral Care Notice -->
+      <div class="privacy-box" style="margin-bottom: 1.25rem;">
+        <strong>Cuidado Pastoral:</strong> Antes de redistribuir os obreiros para 2027, observe os registros destacados com
+        <em>“Sugerir conversa individual”</em> (quem deseja mudar de área, enfrenta dificuldades ou compartilhou questões pessoais).
+      </div>
+
+      <!-- Ministry Distribution -->
+      <div class="card" style="margin-bottom: 1.25rem; padding: 1.35rem 1.5rem;">
+        <h2 class="question-label" style="margin-bottom: 0.85rem;">Inclinação de Chamado por Ministério</h2>
+        <div id="ministryBars" class="ministry-bars"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="toolbar-panel no-print">
+        <div class="filters-row">
+          <input type="search" id="searchInput" class="input-text" placeholder="Buscar por nome ou função atual...">
+          <select id="areaFilter" class="input-select">
+            <option value="">Todas as áreas de chamado</option>
+          </select>
+          <select id="careFilter" class="input-select">
+            <option value="">Todos os obreiros</option>
+            <option value="attention">Sugerir conversa individual</option>
+            <option value="conversa_pendente">Status: Conversa pendente</option>
+            <option value="conversa_realizada">Status: Conversa realizada</option>
+            <option value="definido_2027">Status: Definido para 2027</option>
+          </select>
+        </div>
+        <div id="resultCount" style="font-size: 0.86rem; font-weight: 700; color: var(--navy);"></div>
+      </div>
+
+      <!-- 5 Criteria Pastoral Table -->
+      <div class="table-wrap">
+        <table class="pastoral-table">
+          <thead>
+            <tr>
+              <th>Obreiro(a)</th>
+              <th>Chamado<br><small style="font-weight: 500; text-transform: none;">Inclinação e convicção</small></th>
+              <th>Dons<br><small style="font-weight: 500; text-transform: none;">Habilidades reconhecidas</small></th>
+              <th>Experiência<br><small style="font-weight: 500; text-transform: none;">Serviços e avaliação</small></th>
+              <th>Disponibilidade<br><small style="font-weight: 500; text-transform: none;">Participação e abertura</small></th>
+              <th>Maturidade<br><small style="font-weight: 500; text-transform: none;">Compromisso e ensino</small></th>
+              <th class="no-print">Ficha</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Worker Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+          <span id="modalDate" class="pill pill-info"></span>
+          <h2 id="modalTitle" class="section-title serif" style="margin-top: 0.4rem;"></h2>
+          <p id="modalSub" class="section-subtitle" style="margin-bottom: 0;"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn btn-secondary btn-sm no-print">✕ Fechar</button>
+      </div>
+
+      <!-- Pastoral Review Box -->
+      <div class="qa-section no-print" style="background: #f7f3ea; padding: 1rem; border-radius: 14px; border: 1px solid var(--border);">
+        <h3 class="question-label" style="margin-bottom: 0.6rem;">Acompanhamento Pastoral (Privado)</h3>
+        <div style="display: grid; gap: 0.7rem;">
+          <div>
+            <label for="modalStatusSelect" style="font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 0.25rem;">Situação para 2027:</label>
+            <select id="modalStatusSelect" class="input-select" style="padding: 0.55rem 0.8rem; font-size: 0.92rem;">
+              <option value="novo">Novo registro</option>
+              <option value="conversa_pendente">Conversa individual pendente</option>
+              <option value="conversa_realizada">Conversa individual realizada</option>
+              <option value="definido_2027">Definido na escala 2027</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalNotesInput" style="font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 0.25rem;">Anotações do Pastor / Liderança:</label>
+            <textarea id="modalNotesInput" class="input-textarea" style="min-height: 80px; font-size: 0.92rem;" placeholder="Registre pontos da conversa individual ou encaminhamento para 2027..."></textarea>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" id="saveReviewBtn" class="btn btn-primary btn-sm">Salvar Anotações</button>
+            <span id="saveReviewFeedback" style="font-size: 0.84rem; font-weight: 700; color: var(--green);"></span>
+            <button type="button" id="deleteRecordBtn" class="btn btn-secondary btn-sm" style="color: var(--danger);">Excluir ficha</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/questions.js"></script>
+  <script src="/pastor.js"></script>
+</body>
+</html>

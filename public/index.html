@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Ebenezer 2027 — IPTDEM | Formulário dos Obreiros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <span class="brand-badge" aria-hidden="true">✝</span>
+        <span>IPTDEM • Projeto Ebenezer 2027</span>
+      </div>
+      <div class="a11y-controls">
+        <button type="button" id="fontSizeBtn" class="font-btn" aria-label="Aumentar tamanho da letra">
+          <span>A+</span>
+          <span id="fontSizeLabel">Aumentar letra</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Progress bar (shown during form steps) -->
+    <div id="progressWrap" class="progress-wrap hidden" aria-live="polite">
+      <div class="progress-top">
+        <span id="progressLabel">Etapa 1 de 7</span>
+        <span id="draftStatus" class="draft-status">Salvo automaticamente</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progressBar">
+        <div id="progressFill" class="progress-fill" style="width: 14%;"></div>
+      </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <section id="welcomeScreen" class="card">
+      <span class="hero-tag">Projeto Ebenezer 2027</span>
+      <h1 class="hero-title serif">Dons, Chamado e Serviço</h1>
+      <p class="hero-church">Igreja Pentecostal Deus é Mistério (IPTDEM)</p>
+      <p class="hero-subtitle">
+        Reconhecendo os dons. Fortalecendo os ministérios. Servindo com propósito.
+      </p>
+
+      <div class="verse-box">
+        <p class="verse-quote serif">
+          “Cada um administre aos outros o dom como o recebeu.”
+        </p>
+        <p class="verse-ref">1 Pedro 4:10</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">🕊️</span>
+          <div>
+            <strong>Simples e sem pressa:</strong> este formulário ajuda o pastor e a liderança a conhecer melhor o seu chamado para a organização de 2027.
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">📱</span>
+          <div>
+            <strong>Fácil de responder no celular:</strong> é só tocar nas opções grandes e escrever com suas próprias palavras. Se precisar parar, o celular guarda o que você já preencheu.
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon" aria-hidden="true">🔒</span>
+          <div>
+            <strong>Privacidade garantida:</strong> outros obreiros não veem suas respostas. Apenas o pastor e pessoas autorizadas terão acesso.
+          </div>
+        </div>
+      </div>
+
+      <div id="resumeNotice" class="privacy-box hidden">
+        Encontramos um preenchimento que você começou antes neste aparelho. Você pode continuar de onde parou!
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-full">
+        Começar Formulário →
+      </button>
+    </section>
+
+    <!-- Dynamic Form Step -->
+    <section id="formScreen" class="card hidden" aria-live="polite">
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+      <div id="stepContent"></div>
+
+      <div class="nav-actions">
+        <button type="button" id="prevBtn" class="btn btn-secondary">
+          ← Voltar
+        </button>
+        <button type="button" id="nextBtn" class="btn btn-primary">
+          Avançar →
+        </button>
+      </div>
+    </section>
+
+    <!-- Completion Screen -->
+    <section id="successScreen" class="card hidden text-center">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 class="section-title serif">Respostas enviadas com sucesso!</h2>
+      <p id="successGreeting" class="section-subtitle" style="margin-top: 0.6rem; color: var(--text);">
+        Obrigado por participar do Projeto Ebenezer 2027.
+      </p>
+
+      <div class="verse-box" style="text-align: left;">
+        <p class="verse-quote serif">
+          “Projeto Ebenezer 2027 — Até aqui nos ajudou o Senhor!”
+        </p>
+        <p class="verse-ref">Igreja Pentecostal Deus é Mistério</p>
+      </div>
+
+      <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Suas informações foram guardadas com segurança e serão tratadas com carinho e discrição pela liderança pastoral. Você já pode fechar esta página.
+      </p>
+
+      <button type="button" id="newWorkerBtn" class="btn btn-outline btn-full">
+        Preencher para outro obreiro neste aparelho
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin: 0 0 0.4rem;">
+      Igreja Pentecostal Deus é Mistério — Projeto Ebenezer 2027
+    </p>
+    <a href="/pastor" class="pastor-link">Área restrita do Pastor e Liderança</a>
+  </footer>
+
+  <script src="/questions.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

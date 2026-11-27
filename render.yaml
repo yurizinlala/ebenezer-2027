@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: iptdem-ebenezer-2027
+    runtime: node
+    plan: free
+    buildCommand: "echo Sem dependencias externas"
+    startCommand: "node src/server.js"
+    envVars:
+      - key: PASTOR_PIN
+        value: "2027"
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
