@@ -2,7 +2,6 @@
   "name": "iptdem-ebenezer-2027",
   "version": "1.0.0",
   "description": "Formulário oficial Projeto Ebenezer 2027 - Igreja Pentecostal Deus é Mistério (IPTDEM)",
-  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test tests/server.test.js"
